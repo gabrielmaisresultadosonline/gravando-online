@@ -51,7 +51,7 @@ function MutedClip({ clip, className }: { clip: CarouselClip; className?: string
 export function ClipCarousel({ clips }: { clips: CarouselClip[] }) {
   return (
     <div
-      className="flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-3 [scrollbar-width:none] sm:justify-center-safe"
+      className="flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-3 [scrollbar-width:none] justify-center-safe"
       role="group"
       aria-label="Exemplos de gravações"
     >

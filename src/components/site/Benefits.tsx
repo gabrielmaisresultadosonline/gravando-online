@@ -1,4 +1,5 @@
 import { Check } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 export const BENEFITS = [
   "Aprenda mesmo começando do zero.",
@@ -24,9 +25,9 @@ export function Benefits() {
   );
 }
 
-export function VideoPlaceholder() {
+export function VideoPlaceholder({ className }: { className?: string }) {
   return (
-    <div className="flex aspect-video w-full items-center justify-center rounded-3xl border border-dashed border-input bg-cream px-6 text-center text-muted-foreground">
+    <div className={cn("flex aspect-video w-full items-center justify-center rounded-3xl border border-dashed border-input bg-cream px-6 text-center text-muted-foreground", className)}>
       O vídeo de apresentação será exibido aqui assim que for enviado pelo painel administrativo.
     </div>
   );

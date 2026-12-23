@@ -37,6 +37,8 @@ function Home() {
   const [opened, setOpened] = useState(false);
   const [showContent, setShowContent] = useState(false);
   const [started, setStarted] = useState(false);
+  // O valor só aparece no terceiro clique.
+  const [priced, setPriced] = useState(false);
   usePageTracking();
 
   useEffect(() => {
@@ -101,7 +103,7 @@ function Home() {
                 className="mx-auto aspect-[9/16] h-[min(74svh,42rem)] w-auto max-w-full"
               />
             ) : (
-              <VideoPlaceholder />
+              <VideoPlaceholder className="mx-auto aspect-[9/16] h-[min(74svh,42rem)] w-auto max-w-full" />
             )}
             {showContent && (
               <Button variant="cta" size="xl" onClick={start} className="animate-rise mt-6 w-full max-w-sm">
@@ -117,8 +119,15 @@ function Home() {
               <h1 className="mx-auto mb-5 max-w-md px-5 text-3xl leading-[1.1] font-extrabold text-balance sm:text-4xl">{home.video_title}</h1>
             )}
             {carousel.length > 0 && <ClipCarousel clips={carousel} />}
-            {offer && (
-              <div className="mx-auto mt-6 max-w-sm px-5">
+            {offer && !priced && (
+              <div className="px-5">
+                <Button variant="cta" size="xl" onClick={() => setPriced(true)} className="mt-6 w-full max-w-sm">
+                  QUERO PARTICIPAR <ArrowRight className="size-5!" />
+                </Button>
+              </div>
+            )}
+            {offer && priced && (
+              <div className="animate-rise mx-auto mt-6 max-w-sm px-5">
                 <div className="rounded-3xl border border-border bg-background p-6 shadow-soft">
                   <p className="text-sm font-bold tracking-wide text-primary uppercase">{offer.name}</p>
                   <p className="mt-2 font-display text-5xl font-extrabold tabular-nums">{formatBRL(offer.price_cents)}</p>
