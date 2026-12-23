@@ -3,6 +3,7 @@ import { ShieldCheck } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Benefits, VideoPlaceholder } from "@/components/site/Benefits";
 import { Brand, SiteFooter } from "@/components/site/Brand";
+import { BuyButton } from "@/components/site/BuyButton";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { VideoPlayer } from "@/components/VideoPlayer";
@@ -50,11 +51,9 @@ function OfferPage() {
   }, [played, showBuy, page.cta_delay_seconds]);
 
   const buy = (
-    <Button asChild variant="cta" size="xl" className="w-full sm:w-auto">
-      <Link to="/cadastro" search={{ oferta: offer.slug }} onClick={() => track("BuyClick", { offer: offer.slug })}>
-        {page.button_text}
-      </Link>
-    </Button>
+    <BuyButton offer={offer} className="w-full sm:w-auto">
+      {page.button_text}
+    </BuyButton>
   );
 
   return (

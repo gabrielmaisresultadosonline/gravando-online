@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Benefits, VideoPlaceholder } from "@/components/site/Benefits";
 import { Brand, SiteFooter } from "@/components/site/Brand";
+import { BuyButton } from "@/components/site/BuyButton";
 import { ClipBackdrop, ClipCarousel } from "@/components/site/ClipCarousel";
 import { Button } from "@/components/ui/button";
 import { VideoPlayer, type VideoPlayerHandle } from "@/components/VideoPlayer";
@@ -132,11 +133,9 @@ function Home() {
                   <p className="text-sm font-bold tracking-wide text-primary uppercase">{offer.name}</p>
                   <p className="mt-2 font-display text-5xl font-extrabold tabular-nums">{formatBRL(offer.price_cents)}</p>
                   <p className="mt-1 text-sm text-muted-foreground">Pagamento único · Pix ou cartão</p>
-                  <Button asChild variant="cta" size="xl" className="mt-5 w-full">
-                    <Link to="/cadastro" search={{ oferta: offer.slug }} onClick={() => track("BuyClick", { offer: offer.slug })}>
-                      {offer.button_text} <ArrowRight className="size-5!" />
-                    </Link>
-                  </Button>
+                  <BuyButton offer={offer} className="mt-5 w-full">
+                    {offer.button_text} <ArrowRight className="size-5!" />
+                  </BuyButton>
                 </div>
               </div>
             )}

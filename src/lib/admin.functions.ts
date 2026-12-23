@@ -104,7 +104,7 @@ export const getDashboard = createServerFn({ method: "GET" })
     );
     const students = await queryOne<{ n: number }>("SELECT count(*)::int AS n FROM users WHERE role = 'student' AND status = 'active'");
     const latest = await query<{ order_number: string; name: string; product_name: string; amount_cents: number; paid_at: Date }>(
-      `SELECT o.order_number, u.name, pr.name AS product_name, o.amount_cents, o.paid_at
+      `SELECT o.order_number, u.name, pr.name || CASE WHEN o.addon_cents > 0 THEN ' + ' || COALESCE(o.addon_name, 'Adicional') ELSE '' END AS product_name, o.amount_cents, o.paid_at
          FROM orders o JOIN users u ON u.id = o.user_id JOIN products pr ON pr.id = o.product_id
         WHERE o.status = 'paid' ORDER BY o.paid_at DESC LIMIT 6`,
     );
@@ -134,7 +134,7 @@ export const exportOrders = createServerFn({ method: "GET" })
   .handler(async ({ data }) => {
     await requireAdmin();
     return query<{ order_number: string; name: string; email: string; phone: string | null; product_name: string; amount_cents: number; status: string; created_at: Date; paid_at: Date | null; transaction_nsu: string | null }>(
-      `SELECT o.order_number, u.name, u.email, u.phone, pr.name AS product_name, o.amount_cents, o.status, o.created_at, o.paid_at, o.transaction_nsu
+      `SELECT o.order_number, u.name, u.email, u.phone, pr.name || CASE WHEN o.addon_cents > 0 THEN ' + ' || COALESCE(o.addon_name, 'Adicional') ELSE '' END AS product_name, o.amount_cents, o.status, o.created_at, o.paid_at, o.transaction_nsu
          FROM orders o JOIN users u ON u.id = o.user_id JOIN products pr ON pr.id = o.product_id
         WHERE ${inRange("o.created_at")} ORDER BY o.created_at DESC LIMIT 5000`,
       [data.from, data.to],
@@ -155,7 +155,7 @@ export const listStudents = createServerFn({ method: "GET" })
     const rows = await query<{ id: string; name: string; email: string; phone: string | null; status: string; created_at: Date; last_login_at: Date | null; product_name: string | null; amount_cents: number | null; order_status: string | null }>(
       `SELECT u.id, u.name, u.email, u.phone, u.status, u.created_at, u.last_login_at, o.product_name, o.amount_cents, o.order_status
          FROM users u LEFT JOIN LATERAL (
-           SELECT pr.name AS product_name, o.amount_cents, o.status AS order_status FROM orders o JOIN products pr ON pr.id = o.product_id
+           SELECT pr.name || CASE WHEN o.addon_cents > 0 THEN ' + ' || COALESCE(o.addon_name, 'Adicional') ELSE '' END AS product_name, o.amount_cents, o.status AS order_status FROM orders o JOIN products pr ON pr.id = o.product_id
             WHERE o.user_id = u.id ORDER BY (o.status = 'paid') DESC, o.created_at DESC LIMIT 1) o ON true
         WHERE ${where} ORDER BY u.created_at DESC LIMIT ${PAGE} OFFSET $4`,
       [...params, (data.page - 1) * PAGE],
@@ -173,7 +173,7 @@ export const getStudent = createServerFn({ method: "GET" })
     );
     if (!user) return null;
     const orders = await query<{ id: string; order_number: string; product_name: string; amount_cents: number; status: string; created_at: Date; paid_at: Date | null; transaction_nsu: string | null; payment_method: string | null }>(
-      `SELECT o.id, o.order_number, pr.name AS product_name, o.amount_cents, o.status, o.created_at, o.paid_at, o.transaction_nsu,
+      `SELECT o.id, o.order_number, pr.name || CASE WHEN o.addon_cents > 0 THEN ' + ' || COALESCE(o.addon_name, 'Adicional') ELSE '' END AS product_name, o.amount_cents, o.status, o.created_at, o.paid_at, o.transaction_nsu,
               (SELECT payment_method FROM payments pm WHERE pm.order_id = o.id ORDER BY created_at DESC LIMIT 1) AS payment_method
          FROM orders o JOIN products pr ON pr.id = o.product_id WHERE o.user_id = $1 ORDER BY o.created_at DESC`,
       [data.id],
@@ -245,7 +245,7 @@ export const listOrders = createServerFn({ method: "GET" })
     const params = [data.status, data.search.trim(), `%${data.search.trim()}%`];
     const total = await queryOne<{ n: number }>(`SELECT count(*)::int AS n FROM orders o JOIN users u ON u.id = o.user_id WHERE ${where}`, params);
     const rows = await query<{ id: string; order_number: string; name: string; email: string; product_name: string; amount_cents: number; status: string; created_at: Date; paid_at: Date | null; transaction_nsu: string | null }>(
-      `SELECT o.id, o.order_number, u.name, u.email, pr.name AS product_name, o.amount_cents, o.status, o.created_at, o.paid_at, o.transaction_nsu
+      `SELECT o.id, o.order_number, u.name, u.email, pr.name || CASE WHEN o.addon_cents > 0 THEN ' + ' || COALESCE(o.addon_name, 'Adicional') ELSE '' END AS product_name, o.amount_cents, o.status, o.created_at, o.paid_at, o.transaction_nsu
          FROM orders o JOIN users u ON u.id = o.user_id JOIN products pr ON pr.id = o.product_id
         WHERE ${where} ORDER BY o.created_at DESC LIMIT ${PAGE} OFFSET $4`,
       [...params, (data.page - 1) * PAGE],
@@ -258,7 +258,7 @@ export const getOrder = createServerFn({ method: "GET" })
   .handler(async ({ data }) => {
     await requireAdmin();
     const order = await queryOne<{ id: string; order_number: string; user_id: string; name: string; email: string; product_name: string; amount_cents: number; status: string; created_at: Date; paid_at: Date | null; transaction_nsu: string | null; invoice_slug: string | null; receipt_url: string | null; checkout_url: string | null }>(
-      `SELECT o.id, o.order_number, o.user_id, u.name, u.email, pr.name AS product_name, o.amount_cents, o.status, o.created_at, o.paid_at,
+      `SELECT o.id, o.order_number, o.user_id, u.name, u.email, pr.name || CASE WHEN o.addon_cents > 0 THEN ' + ' || COALESCE(o.addon_name, 'Adicional') ELSE '' END AS product_name, o.amount_cents, o.status, o.created_at, o.paid_at,
               o.transaction_nsu, o.invoice_slug, o.receipt_url, o.checkout_url
          FROM orders o JOIN users u ON u.id = o.user_id JOIN products pr ON pr.id = o.product_id WHERE o.id = $1`,
       [data.id],

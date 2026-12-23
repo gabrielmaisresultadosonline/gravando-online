@@ -19,7 +19,7 @@ import { sendMail } from "./mailer.server";
 import { sendMetaEvent } from "./meta.server";
 import { createCheckoutLink, newOrderNumber, verifyAndConfirm } from "./payments.server";
 import { getMeta, getSetting, getSite } from "./settings.server";
-import { HOME_DEFAULT, PRODUCT_PAGE_DEFAULT, passwordProblem, type HomeSettings, type ProductPage } from "./types";
+import { HOME_DEFAULT, PRODUCT_PAGE_DEFAULT, orderAmount, passwordProblem, upsellFor, type HomeSettings, type ProductPage } from "./types";
 import { resolveVideo } from "./videos.server";
 
 interface ProductRow {
@@ -52,7 +52,7 @@ export const getHome = createServerFn({ method: "GET" }).handler(async () => {
     (await queryOne<HomeOffer>("SELECT slug, name, price_cents, page FROM products WHERE slug = $1 AND active", [home.cta_offer])) ??
     (await queryOne<HomeOffer>("SELECT slug, name, price_cents, page FROM products WHERE active ORDER BY price_cents LIMIT 1"));
   const offer = row
-    ? { slug: row.slug, name: row.name, price_cents: row.price_cents, button_text: row.page.button_text || PRODUCT_PAGE_DEFAULT.button_text }
+    ? { slug: row.slug, name: row.name, price_cents: row.price_cents, button_text: row.page.button_text || PRODUCT_PAGE_DEFAULT.button_text, upsell: upsellFor(row.slug) }
     : null;
   const clips = await query<{ id: string; thumbnail_path: string | null }>(
     "SELECT id, thumbnail_path FROM videos WHERE in_carousel AND status = 'ready' AND visibility = 'public' ORDER BY created_at LIMIT 12",
@@ -72,7 +72,7 @@ export const getOffer = createServerFn({ method: "GET" })
     if (!p) return null;
     const page: ProductPage = { ...PRODUCT_PAGE_DEFAULT, ...p.page };
     const video = await resolveVideo(p.video_id, page.external_video_url, page.cover_url);
-    return { slug: p.slug, name: p.name, description: p.description, price_cents: p.price_cents, page, video };
+    return { slug: p.slug, name: p.name, description: p.description, price_cents: p.price_cents, page, video, upsell: upsellFor(p.slug) };
   });
 
 const TRACKED = ["PageView", "VideoPlay", "BuyClick", "SignupStarted", "InitiateCheckout"] as const;
@@ -139,6 +139,7 @@ export const registerBuyer = createServerFn({ method: "POST" })
         email: z.string().trim().toLowerCase().email().max(200),
         password: z.string().min(8).max(100),
         offer: z.string().max(60),
+        addon: z.boolean().optional(),
         session: z.string().max(64),
         accepted: z.literal(true),
       })
@@ -172,16 +173,18 @@ export const registerBuyer = createServerFn({ method: "POST" })
       if (!user) return { ok: false, error: "Não foi possível concluir o cadastro." };
     }
 
+    // O valor é calculado aqui no servidor: preço da oferta mais o adicional, se aceito.
+    const amount = orderAmount(product.price_cents, product.slug, data.addon === true);
     let order = await queryOne<{ order_number: string }>(
       `SELECT order_number FROM orders WHERE user_id = $1 AND product_id = $2 AND status = 'pending'
-        AND amount_cents = $3 ORDER BY created_at DESC LIMIT 1`,
-      [user.id, product.id, product.price_cents],
+        AND amount_cents = $3 AND addon_cents = $4 ORDER BY created_at DESC LIMIT 1`,
+      [user.id, product.id, amount.total, amount.addonCents],
     );
     if (!order) {
       order = await queryOne<{ order_number: string }>(
-        `INSERT INTO orders (user_id, product_id, order_number, amount_cents, tracking_session)
-         VALUES ($1, $2, $3, $4, $5) RETURNING order_number`,
-        [user.id, product.id, newOrderNumber(), product.price_cents, data.session],
+        `INSERT INTO orders (user_id, product_id, order_number, amount_cents, tracking_session, addon_cents, addon_name)
+         VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING order_number`,
+        [user.id, product.id, newOrderNumber(), amount.total, data.session, amount.addonCents, amount.addonName],
       );
     }
     if (!order) return { ok: false, error: "Não foi possível criar o pedido." };

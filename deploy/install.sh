@@ -20,6 +20,15 @@ die() { printf '\n\033[1;31mERRO: %s\033[0m\n' "$*" >&2; exit 1; }
 [ "$(id -u)" -eq 0 ] || die "Execute como root: sudo bash deploy/install.sh"
 [ -f "$APP/package.json" ] || die "Código não encontrado em $APP. Clone o repositório nessa pasta antes de instalar."
 
+# Se outro servidor web (Apache, Caddy…) já usa a porta 80, instalar o Nginx poderia atrapalhar os sites atuais: paramos antes de mexer em qualquer coisa.
+if ! command -v nginx >/dev/null && ss -ltn 2>/dev/null | awk '{print $4}' | grep -qE ':(80|443)$'; then
+  die "Este servidor já tem outro programa atendendo nas portas 80/443 e não é o Nginx. Nada foi alterado. Envie o resultado de: ss -ltnp | grep -E ':(80|443) '"
+fi
+# Se já existe um site neste servidor usando o mesmo domínio, não sobrescrevemos.
+if [ ! -f "/etc/nginx/sites-available/$DOMAIN" ] && [ -d /etc/nginx ] && grep -rlsE "server_name[^;]*[[:space:]]$DOMAIN([[:space:];])" /etc/nginx/sites-enabled /etc/nginx/conf.d 2>/dev/null | grep -q .; then
+  die "Já existe uma configuração do Nginx para $DOMAIN neste servidor. Nada foi alterado."
+fi
+
 say "Instalando somente os pacotes que ainda não existem"
 export DEBIAN_FRONTEND=noninteractive
 PKGS=()

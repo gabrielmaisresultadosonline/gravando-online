@@ -121,3 +121,27 @@ export interface CarouselClip {
   url: string;
   poster: string | null;
 }
+
+/** Adicional oferecido ao clicar em comprar. O valor é somado ao da oferta em um único link de pagamento. */
+export interface Upsell {
+  name: string;
+  question: string;
+  price_cents: number;
+  image_url: string;
+}
+const UPSELL: Upsell = {
+  name: "Suporte de cabeça para celular",
+  question: "Deseja adicionar o suporte de cabeça no seu plano?",
+  price_cents: 1990,
+  image_url: "/upsell-suporte-cabeca.webp",
+};
+/** Ofertas em que o adicional aparece. */
+const UPSELL_OFFERS = ["oferta-29"];
+export function upsellFor(offerSlug: string): Upsell | null {
+  return UPSELL_OFFERS.includes(offerSlug) ? UPSELL : null;
+}
+/** Valor do pedido: preço da oferta mais o adicional, quando a oferta tem adicional e o comprador aceitou. */
+export function orderAmount(priceCents: number, offerSlug: string, wantsAddon: boolean): { total: number; addonCents: number; addonName: string | null } {
+  const upsell = wantsAddon ? upsellFor(offerSlug) : null;
+  return { total: priceCents + (upsell?.price_cents ?? 0), addonCents: upsell?.price_cents ?? 0, addonName: upsell?.name ?? null };
+}

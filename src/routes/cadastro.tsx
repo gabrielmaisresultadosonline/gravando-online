@@ -13,12 +13,12 @@ import { sessionId, track } from "@/lib/tracking";
 import { formatBRL, passwordProblem } from "@/lib/types";
 
 export const Route = createFileRoute("/cadastro")({
-  validateSearch: z.object({ oferta: z.string().optional() }),
-  loaderDeps: ({ search }) => ({ oferta: search.oferta }),
+  validateSearch: z.object({ oferta: z.string().optional(), adicional: z.string().optional() }),
+  loaderDeps: ({ search }) => ({ oferta: search.oferta, adicional: search.adicional }),
   loader: async ({ deps }) => {
     const offer = deps.oferta ? await getOffer({ data: { slug: deps.oferta } }) : null;
     if (!offer) throw redirect({ to: "/" });
-    return { slug: offer.slug, name: offer.name, price_cents: offer.price_cents };
+    return { slug: offer.slug, name: offer.name, price_cents: offer.price_cents, upsell: deps.adicional === "1" ? offer.upsell : null };
   },
   head: () => ({
     meta: [
@@ -57,7 +57,7 @@ function Cadastro() {
   const mutation = useMutation({
     mutationFn: () =>
       register({
-        data: { name: form.name, phone: form.phone, email: form.email, password: form.password, offer: offer.slug, session: sessionId(), accepted: true },
+        data: { name: form.name, phone: form.phone, email: form.email, password: form.password, offer: offer.slug, addon: !!offer.upsell, session: sessionId(), accepted: true },
       }),
     onSuccess: (r) => {
       if (r.ok) void navigate({ to: "/checkout", search: { pedido: r.orderNumber } });
@@ -88,9 +88,17 @@ function Cadastro() {
 
   return (
     <AuthShell title="Crie seu cadastro" subtitle="Com estes dados você vai entrar na área de membros depois do pagamento." wide>
-      <div className="mb-6 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-2xl bg-cream px-5 py-4">
+      <div className="mb-6 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 rounded-2xl bg-cream px-5 py-4">
         <span className="min-w-0 text-sm font-semibold">{offer.name}</span>
-        <span className="font-display text-xl font-extrabold tabular-nums">{formatBRL(offer.price_cents)}</span>
+        <span className={offer.upsell ? "text-sm font-semibold tabular-nums" : "font-display text-xl font-extrabold tabular-nums"}>{formatBRL(offer.price_cents)}</span>
+        {offer.upsell && (
+          <>
+            <span className="min-w-0 text-sm font-semibold">{offer.upsell.name}</span>
+            <span className="text-sm font-semibold tabular-nums">+ {formatBRL(offer.upsell.price_cents)}</span>
+            <span className="min-w-0 border-t border-border pt-2 text-sm font-bold">Total</span>
+            <span className="border-t border-border pt-2 font-display text-xl font-extrabold tabular-nums">{formatBRL(offer.price_cents + offer.upsell.price_cents)}</span>
+          </>
+        )}
       </div>
       <form onSubmit={submit} className="space-y-4" noValidate>
         <div className="space-y-1.5">

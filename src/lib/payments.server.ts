@@ -12,6 +12,8 @@ export interface OrderRow {
   product_id: string;
   order_number: string;
   amount_cents: number;
+  addon_cents: number;
+  addon_name: string | null;
   status: string;
   checkout_url: string | null;
   invoice_slug: string | null;
@@ -46,7 +48,11 @@ export async function createCheckoutLink(orderNumber: string, baseUrl: string): 
   const digits = (order.phone ?? "").replace(/\D/g, "");
   const payload = {
     handle: site.infinitepay_handle,
-    items: [{ quantity: 1, price: order.amount_cents, description: order.product_name }],
+    // Um único link: a oferta e, quando houver, o adicional. A soma é sempre o valor do pedido.
+    items: [
+      { quantity: 1, price: order.amount_cents - order.addon_cents, description: order.product_name },
+      ...(order.addon_cents > 0 ? [{ quantity: 1, price: order.addon_cents, description: order.addon_name ?? "Adicional" }] : []),
+    ],
     order_nsu: order.order_number,
     redirect_url: `${baseUrl}/pagamento-pendente?pedido=${order.order_number}`,
     webhook_url: `${baseUrl}/api/public/webhooks/infinitepay?t=${await webhookToken(order.order_number)}`,
