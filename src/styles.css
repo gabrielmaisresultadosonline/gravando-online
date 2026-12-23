@@ -200,3 +200,23 @@
     animation: none;
   }
 }
+
+/* Vídeos do fundo da primeira tela deslizando de lado, em repetição contínua. */
+@keyframes clip-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@utility clip-marquee {
+  animation: clip-marquee 60s linear infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+/* Brilho branco em volta do texto que fica por cima dos vídeos. */
+@utility text-glow {
+  text-shadow:
+    0 0 6px #fff,
+    0 0 16px #fff,
+    0 0 32px #fff;
+}

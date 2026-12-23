@@ -75,10 +75,10 @@ function Home() {
           <section className="relative isolate">
             <ClipBackdrop clips={carousel} />
             <div className="relative mx-auto flex min-h-[72vh] max-w-3xl flex-col items-center justify-center px-5 pb-16 text-center">
-            <h1 className="animate-rise text-4xl leading-[1.08] font-extrabold text-balance text-foreground sm:text-6xl">
+            <h1 className="animate-rise text-glow text-4xl leading-[1.08] font-extrabold text-balance text-foreground sm:text-6xl">
               {home.hero_title}
             </h1>
-            <p className="animate-rise mt-6 max-w-2xl text-lg text-pretty text-muted-foreground [animation-delay:120ms] sm:text-xl">
+            <p className="animate-rise text-glow mt-6 max-w-2xl text-lg text-pretty text-muted-foreground [animation-delay:120ms] sm:text-xl">
               {home.hero_subtitle}
             </p>
             <Button variant="cta" size="xl" onClick={open} className="animate-rise mt-10 [animation-delay:240ms]">

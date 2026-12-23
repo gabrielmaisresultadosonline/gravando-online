@@ -62,16 +62,18 @@ export function ClipCarousel({ clips }: { clips: CarouselClip[] }) {
   );
 }
 
-/** Os mesmos clipes no fundo da primeira tela, com 20% de opacidade. */
+/** Os mesmos clipes no fundo da primeira tela, com 9% de opacidade, deslizando de lado sem parar. */
 export function ClipBackdrop({ clips }: { clips: CarouselClip[] }) {
   if (clips.length === 0) return null;
-  // Repete os clipes até preencher a largura em telas grandes.
-  const filled = Array.from({ length: Math.max(clips.length, 8) }, (_, i) => clips[i % clips.length]).filter((c): c is CarouselClip => !!c);
+  // Um conjunto largo o bastante para cobrir a tela, repetido duas vezes para o deslize não ter emenda.
+  const set = Array.from({ length: Math.max(clips.length, 6) }, (_, i) => clips[i % clips.length]).filter((c): c is CarouselClip => !!c);
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 flex items-center justify-center gap-3 overflow-hidden opacity-20">
-      {filled.map((c, i) => (
-        <MutedClip key={`${c.id}-${i}`} clip={c} className="h-[78%] max-h-[38rem] w-auto" />
-      ))}
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 flex items-center overflow-hidden opacity-[0.09]">
+      <div className="clip-marquee flex h-[78%] max-h-[38rem] w-max">
+        {[...set, ...set].map((c, i) => (
+          <MutedClip key={`${c.id}-${i}`} clip={c} className="mr-3 h-full w-auto" />
+        ))}
+      </div>
     </div>
   );
 }
