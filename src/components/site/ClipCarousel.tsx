@@ -1,10 +1,19 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Pause, Play } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import type { CarouselClip } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 /** Vídeo curto, mudo e em repetição, tocando dentro da página (nunca em tela cheia). */
-function MutedClip({ clip, className }: { clip: CarouselClip; className?: string }) {
+function MutedClip({ clip, className, paused = false }: { clip: CarouselClip; className?: string; paused?: boolean }) {
   const ref = useRef<HTMLVideoElement>(null);
+  const pausedRef = useRef(paused);
+  useEffect(() => {
+    pausedRef.current = paused;
+    const v = ref.current;
+    if (paused) v?.pause();
+    else if (v?.currentSrc) void v.play().catch(() => undefined);
+  }, [paused]);
   useEffect(() => {
     const v = ref.current;
     if (!v) return;
@@ -12,7 +21,7 @@ function MutedClip({ clip, className }: { clip: CarouselClip; className?: string
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let destroy: (() => void) | undefined;
     let cancelled = false;
-    const start = () => void v.play().catch(() => undefined);
+    const start = () => { if (!pausedRef.current) void v.play().catch(() => undefined); };
     if (v.canPlayType("application/vnd.apple.mpegurl")) {
       v.src = clip.url;
       start();
@@ -62,18 +71,28 @@ export function ClipCarousel({ clips }: { clips: CarouselClip[] }) {
   );
 }
 
-/** Os mesmos clipes no fundo da primeira tela, com 9% de opacidade, deslizando de lado sem parar. */
-export function ClipBackdrop({ clips }: { clips: CarouselClip[] }) {
+/** Faixa pequena e opaca acima do título inicial, sem sobrepor o texto. */
+export function ClipIntro({ clips }: { clips: CarouselClip[] }) {
+  const [playing, setPlaying] = useState(false);
+  useEffect(() => {
+    setPlaying(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }, []);
   if (clips.length === 0) return null;
   // Um conjunto largo o bastante para cobrir a tela, repetido duas vezes para o deslize não ter emenda.
   const set = Array.from({ length: Math.max(clips.length, 6) }, (_, i) => clips[i % clips.length]).filter((c): c is CarouselClip => !!c);
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 flex items-center overflow-hidden opacity-[0.09]">
-      <div className="clip-marquee flex h-[78%] max-h-[38rem] w-max">
+    <div role="group" aria-label="Vídeos de exemplo da página inicial" className="mb-6 w-full">
+      <div className="overflow-hidden rounded-xl">
+      <div aria-hidden="true" className="clip-marquee flex w-max" style={{ animationPlayState: playing ? "running" : "paused" }}>
         {[...set, ...set].map((c, i) => (
-          <MutedClip key={`${c.id}-${i}`} clip={c} className="mr-3 h-full w-auto" />
+          <MutedClip key={`${c.id}-${i}`} clip={c} paused={!playing} className="mr-2 w-16 rounded-lg sm:w-20" />
         ))}
       </div>
+      </div>
+      <Button variant="ghost" size="sm" className="mt-2 text-xs" onClick={() => setPlaying((p) => !p)}>
+        {playing ? <Pause className="size-3" /> : <Play className="size-3" />}
+        {playing ? "Pausar vídeos" : "Reproduzir vídeos"}
+      </Button>
     </div>
   );
 }

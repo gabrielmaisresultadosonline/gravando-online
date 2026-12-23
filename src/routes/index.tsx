@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Benefits, VideoPlaceholder } from "@/components/site/Benefits";
 import { Brand, SiteFooter } from "@/components/site/Brand";
 import { BuyButton } from "@/components/site/BuyButton";
-import { ClipBackdrop, ClipCarousel } from "@/components/site/ClipCarousel";
+import { ClipIntro, ClipCarousel } from "@/components/site/ClipCarousel";
 import { Button } from "@/components/ui/button";
 import { VideoPlayer, type VideoPlayerHandle } from "@/components/VideoPlayer";
 import { usePageTracking } from "@/hooks/use-tracking";
@@ -73,8 +73,8 @@ function Home() {
       <main className="flex-1">
         {!opened && (
           <section className="relative isolate">
-            <ClipBackdrop clips={carousel} />
             <div className="relative mx-auto flex min-h-[72vh] max-w-3xl flex-col items-center justify-center px-5 pb-16 text-center">
+            <ClipIntro clips={carousel} />
             <h1 className="animate-rise text-glow text-4xl leading-[1.08] font-extrabold text-balance text-foreground sm:text-6xl">
               {home.hero_title}
             </h1>

@@ -201,14 +201,14 @@
   }
 }
 
-/* Vídeos do fundo da primeira tela deslizando de lado, em repetição contínua. */
+/* Faixa de vídeos pequenos acima do título, em repetição contínua. */
 @keyframes clip-marquee {
   to {
     transform: translateX(-50%);
   }
 }
 @utility clip-marquee {
-  animation: clip-marquee 60s linear infinite;
+  animation: clip-marquee 12s linear infinite;
   @media (prefers-reduced-motion: reduce) {
     animation: none;
   }
