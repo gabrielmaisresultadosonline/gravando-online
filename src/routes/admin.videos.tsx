@@ -11,7 +11,7 @@ import { Progress } from "@/components/ui/progress";
 import { Switch } from "@/components/ui/switch";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { VideoPlayer } from "@/components/VideoPlayer";
-import { completeVideoUpload, deleteVideo, listVideos, retryVideo, startVideoUpload, updateVideo } from "@/lib/admin.functions";
+import { completeVideoUpload, deleteVideo, listVideos, retryVideo, setHomeVsl, startVideoUpload, updateVideo } from "@/lib/admin.functions";
 import { formatDate } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -51,6 +51,7 @@ function Videos() {
   const remove = useServerFn(deleteVideo);
   const retry = useServerFn(retryVideo);
   const update = useServerFn(updateVideo);
+  const setVsl = useServerFn(setHomeVsl);
   const input = useRef<HTMLInputElement>(null);
   const abort = useRef<AbortController | null>(null);
   const replaceId = useRef<string | undefined>(undefined);
@@ -119,6 +120,15 @@ function Videos() {
   const visibilityM = useMutation({
     mutationFn: (v: { id: string; title: string; visibility: "public" | "members"; inCarousel: boolean }) => update({ data: v }),
     onSuccess: () => void refresh(),
+  });
+  const vslM = useMutation({
+    mutationFn: (v: { id: string; enabled: boolean }) => setVsl({ data: v }),
+    onSuccess: async (r, v) => {
+      if (!r.ok) return void toast.error(r.error);
+      await Promise.all([refresh(), qc.invalidateQueries({ queryKey: ["admin-site"] }), qc.invalidateQueries({ queryKey: ["home"] })]);
+      toast.success(v.enabled ? "Vídeo VSL ativado na página inicial." : "Vídeo VSL desativado na página inicial.");
+    },
+    onError: () => toast.error("Não foi possível salvar a VSL. Tente novamente."),
   });
 
   return (
@@ -198,6 +208,16 @@ function Videos() {
                 <span className="font-semibold">Em uso: </span>
                 {v.usedIn.length ? v.usedIn.join(", ") : "nenhuma página"}
               </p>
+              <label className="mt-3 flex items-center gap-3 text-sm font-semibold">
+                <Switch
+                  aria-label={`Página inicial: vídeo VSL ativado — ${v.title}`}
+                  checked={v.homeVslActive}
+                  disabled={vslM.isPending || (!v.homeVslActive && (v.status !== "ready" || v.visibility !== "public"))}
+                  onCheckedChange={(enabled) => vslM.mutate({ id: v.id, enabled })}
+                />
+                Página inicial: vídeo VSL ativado
+              </label>
+              <p className="mt-1 text-xs text-muted-foreground">Escolha um vídeo pronto e público. Ao ativar outro, ele substitui apenas a VSL principal, sem alterar o carrossel.</p>
               <label className="mt-3 flex items-center gap-3 text-sm font-semibold">
                 <Switch
                   checked={v.in_carousel}

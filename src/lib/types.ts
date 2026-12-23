@@ -76,6 +76,11 @@ export interface PlayableVideo {
   url: string;
   poster: string | null;
 }
+/** Seleciona só uma VSL principal e preserva as demais configurações da página. */
+export function selectHomeVsl(home: Partial<HomeSettings>, id: string, enabled: boolean): Partial<HomeSettings> {
+  if (enabled) return { ...home, video_id: id, external_video_url: "" };
+  return home.video_id === id ? { ...home, video_id: null } : home;
+}
 export type OrderStatus = "pending" | "paid" | "failed" | "cancelled" | "refunded" | "chargeback";
 export const ORDER_STATUS_LABEL: Record<string, string> = {
   pending: "Pendente",

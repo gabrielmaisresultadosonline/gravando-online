@@ -16,7 +16,7 @@ import { sendMail } from "./mailer.server";
 import { sendMetaEvent } from "./meta.server";
 import { confirmOrderPaid, verifyAndConfirm } from "./payments.server";
 import { encrypt, getMeta, getSetting, getSite, setSetting } from "./settings.server";
-import { HOME_DEFAULT, PRODUCT_PAGE_DEFAULT, passwordProblem, type FaqItem, type HomeSettings, type ProductPage } from "./types";
+import { HOME_DEFAULT, PRODUCT_PAGE_DEFAULT, passwordProblem, selectHomeVsl, type FaqItem, type HomeSettings, type ProductPage } from "./types";
 import { beginUpload, enqueue, finishUpload, removeVideoFiles } from "./videos.server";
 
 const PAGE = 25;
@@ -608,10 +608,27 @@ export const listVideos = createServerFn({ method: "GET" }).handler(async () => 
     maxUploadMb: (await getSite()).max_upload_mb,
     videos: rows.map((r) => ({
       ...r,
+      homeVslActive: home.video_id === r.id,
       usedIn: [...(home.video_id === r.id ? ["Página inicial"] : []), ...usage.filter((u) => u.video_id === r.id).map((u) => u.label)],
     })),
   };
 });
+
+export const setHomeVsl = createServerFn({ method: "POST" })
+  .inputValidator((d) => z.object({ id: uuid, enabled: z.boolean() }).parse(d))
+  .handler(async ({ data }): Promise<{ ok: boolean; error?: string }> => {
+    const admin = await requireAdmin();
+    if (data.enabled) {
+      const video = await queryOne<{ status: string; visibility: string }>("SELECT status, visibility FROM videos WHERE id = $1", [data.id]);
+      if (video?.status !== "ready" || video.visibility !== "public") {
+        return { ok: false, error: "A VSL precisa estar pronta e marcada como pública." };
+      }
+    }
+    const home = await getSetting<Partial<HomeSettings>>("home", {});
+    await setSetting("home", selectHomeVsl(home, data.id, data.enabled));
+    await audit(admin.id, data.enabled ? "video.vsl.ativar" : "video.vsl.desativar", "video", data.id);
+    return { ok: true };
+  });
 
 export const startVideoUpload = createServerFn({ method: "POST" })
   .inputValidator((d) =>
@@ -649,6 +666,10 @@ export const updateVideo = createServerFn({ method: "POST" })
       data.visibility,
       data.inCarousel && data.visibility === "public",
     ]);
+    if (data.visibility !== "public") {
+      const home = await getSetting<Partial<HomeSettings>>("home", {});
+      if (home.video_id === data.id) await setSetting("home", selectHomeVsl(home, data.id, false));
+    }
     return { ok: true };
   });
 
