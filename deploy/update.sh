@@ -10,7 +10,9 @@ as_app() { sudo -u "$APP_USER" -H env PATH="$NODE_DIR/bin:/home/$APP_USER/.bun/b
 set -a; . "$BASE/.env"; set +a
 GG_BASE="$BASE" bash "$APP/deploy/backup.sh"
 cd "$APP"
-as_app git pull --ff-only
+# O repositório é privado: quem baixa é o root, com a chave de leitura configurada na instalação.
+git -c safe.directory="$APP" -C "$APP" pull --ff-only
+chown -R "$APP_USER:$APP_USER" "$APP"
 as_app bun install --frozen-lockfile
 as_app env NITRO_PRESET=node-server NODE_ENV=production bun run build
 as_app env DATABASE_URL="$DATABASE_URL" node deploy/migrate.mjs
