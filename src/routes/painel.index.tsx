@@ -1,6 +1,7 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { CheckCircle2, ChevronRight, PlayCircle } from "lucide-react";
+import { LockedModules } from "@/components/LockedModules";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { courseQuery } from "@/lib/queries";
@@ -57,6 +58,7 @@ function Dashboard() {
               </Link>
             );
           })}
+          {data.access && <LockedModules />}
         </div>
       </section>
     </div>

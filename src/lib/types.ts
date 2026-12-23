@@ -41,6 +41,7 @@ export interface HomeSettings {
   hero_title: string;
   hero_subtitle: string;
   hero_button: string;
+  video_title: string;
   video_id: string | null;
   external_video_url: string;
   cover_url: string;
@@ -57,6 +58,7 @@ export const HOME_DEFAULT: HomeSettings = {
   hero_subtitle:
     "Conheça como atividades simples do cotidiano podem fazer parte de projetos de coleta de vídeos e dados para inteligência artificial.",
   hero_button: "EU QUERO!",
+  video_title: "Ganhe dinheiro gravando suas tarefas de casa.",
   video_id: null,
   external_video_url: "",
   cover_url: "",
@@ -109,4 +111,13 @@ export function passwordProblem(password: string): string | null {
   if (password.length < 8) return "A senha precisa ter pelo menos 8 caracteres.";
   if (!/[A-Za-z]/.test(password) || !/\d/.test(password)) return "A senha precisa ter letras e números.";
   return null;
+}
+
+/** Módulos da área do aluno que ficam sempre marcados como "Liberado após 7 dias" e não têm conteúdo. */
+export const LOCKED_MODULES = ["GRUPO NO WHATSAPP", "Suporte Humano"] as const;
+export const LOCKED_LABEL = "Liberado após 7 dias";
+export interface CarouselClip {
+  id: string;
+  url: string;
+  poster: string | null;
 }

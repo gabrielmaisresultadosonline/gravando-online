@@ -46,9 +46,23 @@ export const getPublicConfig = createServerFn({ method: "GET" }).handler(async (
 export const getHome = createServerFn({ method: "GET" }).handler(async () => {
   const home: HomeSettings = { ...HOME_DEFAULT, ...(await getSetting<Partial<HomeSettings>>("home", {})) };
   const video = await resolveVideo(home.video_id, home.external_video_url, home.cover_url);
-  const offer = await queryOne<{ slug: string }>("SELECT slug FROM products WHERE slug = $1 AND active", [home.cta_offer]);
-  const fallback = offer ?? (await queryOne<{ slug: string }>("SELECT slug FROM products WHERE active ORDER BY price_cents LIMIT 1"));
-  return { home, video, offerSlug: fallback?.slug ?? null };
+  // O preço vem sempre do servidor, nunca do navegador.
+  type HomeOffer = { slug: string; name: string; price_cents: number; page: Partial<ProductPage> };
+  const row =
+    (await queryOne<HomeOffer>("SELECT slug, name, price_cents, page FROM products WHERE slug = $1 AND active", [home.cta_offer])) ??
+    (await queryOne<HomeOffer>("SELECT slug, name, price_cents, page FROM products WHERE active ORDER BY price_cents LIMIT 1"));
+  const offer = row
+    ? { slug: row.slug, name: row.name, price_cents: row.price_cents, button_text: row.page.button_text || PRODUCT_PAGE_DEFAULT.button_text }
+    : null;
+  const clips = await query<{ id: string; thumbnail_path: string | null }>(
+    "SELECT id, thumbnail_path FROM videos WHERE in_carousel AND status = 'ready' AND visibility = 'public' ORDER BY created_at LIMIT 12",
+  );
+  const carousel = clips.map((c) => ({
+    id: c.id,
+    url: `/media/${c.id}/hls/master.m3u8`,
+    poster: c.thumbnail_path ? `/media/${c.id}/thumbnails/cover.jpg` : null,
+  }));
+  return { home, video, carousel, offer };
 });
 
 export const getOffer = createServerFn({ method: "GET" })

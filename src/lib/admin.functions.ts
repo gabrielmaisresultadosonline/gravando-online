@@ -403,6 +403,7 @@ const homeSchema = z.object({
   hero_title: z.string().trim().min(1).max(300),
   hero_subtitle: z.string().max(500),
   hero_button: z.string().trim().min(1).max(60),
+  video_title: z.string().max(200),
   video_id: uuid.nullable(),
   external_video_url: z.string().max(500),
   cover_url: z.string().max(500),
@@ -594,8 +595,8 @@ export const deletePlatform = createServerFn({ method: "POST" })
 
 export const listVideos = createServerFn({ method: "GET" }).handler(async () => {
   await requireAdmin();
-  const rows = await query<{ id: string; title: string; original_filename: string; original_size_bytes: number; duration_seconds: number | null; visibility: string; status: string; processing_progress: number; available_resolutions: string[]; thumbnail_path: string | null; error_message: string | null; created_at: Date }>(
-    `SELECT id, title, original_filename, original_size_bytes::float8 AS original_size_bytes, duration_seconds::float8 AS duration_seconds, visibility,
+  const rows = await query<{ id: string; title: string; original_filename: string; original_size_bytes: number; duration_seconds: number | null; visibility: string; in_carousel: boolean; status: string; processing_progress: number; available_resolutions: string[]; thumbnail_path: string | null; error_message: string | null; created_at: Date }>(
+    `SELECT id, title, original_filename, original_size_bytes::float8 AS original_size_bytes, duration_seconds::float8 AS duration_seconds, visibility, in_carousel,
             status, processing_progress, available_resolutions, thumbnail_path, error_message, created_at FROM videos ORDER BY created_at DESC`,
   );
   const usage = await query<{ video_id: string; label: string }>(
@@ -639,10 +640,15 @@ export const completeVideoUpload = createServerFn({ method: "POST" })
   });
 
 export const updateVideo = createServerFn({ method: "POST" })
-  .inputValidator((d) => z.object({ id: uuid, title: z.string().trim().min(1).max(200), visibility: z.enum(["public", "members"]) }).parse(d))
+  .inputValidator((d) => z.object({ id: uuid, title: z.string().trim().min(1).max(200), visibility: z.enum(["public", "members"]), inCarousel: z.boolean() }).parse(d))
   .handler(async ({ data }) => {
     await requireAdmin();
-    await query("UPDATE videos SET title = $2, visibility = $3, updated_at = now() WHERE id = $1", [data.id, data.title, data.visibility]);
+    await query("UPDATE videos SET title = $2, visibility = $3, in_carousel = $4, updated_at = now() WHERE id = $1", [
+      data.id,
+      data.title,
+      data.visibility,
+      data.inCarousel && data.visibility === "public",
+    ]);
     return { ok: true };
   });
 

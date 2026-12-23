@@ -108,7 +108,10 @@ function HomeEditor({ initial, videos, offers }: { initial: HomeSettings; videos
           <Field label="Texto do botão"><Input value={v.hero_button} onChange={(e) => set({ hero_button: e.target.value })} /></Field>
         </div>
       </Panel>
-      <Panel title="Vídeo VSL">
+      <Panel title="Vídeo de apresentação (formato stories, vertical)">
+        <div className="mb-4">
+          <Field label="Título acima do vídeo"><Input value={v.video_title} onChange={(e) => set({ video_title: e.target.value })} /></Field>
+        </div>
         <VideoFields value={v} set={set} videoId={v.video_id} setVideoId={(id) => set({ video_id: id })} videos={videos} delayLabel="Tempo para mostrar o conteúdo abaixo do vídeo" />
       </Panel>
       <Panel title="Conteúdo abaixo do vídeo">

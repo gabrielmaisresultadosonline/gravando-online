@@ -8,6 +8,7 @@ import { Empty, Loading, PageHeader, Panel, StatusBadge } from "@/components/adm
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Progress } from "@/components/ui/progress";
+import { Switch } from "@/components/ui/switch";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { VideoPlayer } from "@/components/VideoPlayer";
 import { completeVideoUpload, deleteVideo, listVideos, retryVideo, startVideoUpload, updateVideo } from "@/lib/admin.functions";
@@ -116,7 +117,7 @@ function Videos() {
     onSuccess: (r) => { if (!r.ok) toast.error(r.error); void refresh(); },
   });
   const visibilityM = useMutation({
-    mutationFn: (v: { id: string; title: string; visibility: "public" | "members" }) => update({ data: v }),
+    mutationFn: (v: { id: string; title: string; visibility: "public" | "members"; inCarousel: boolean }) => update({ data: v }),
     onSuccess: () => void refresh(),
   });
 
@@ -197,8 +198,16 @@ function Videos() {
                 <span className="font-semibold">Em uso: </span>
                 {v.usedIn.length ? v.usedIn.join(", ") : "nenhuma página"}
               </p>
+              <label className="mt-3 flex items-center gap-3 text-sm font-semibold">
+                <Switch
+                  checked={v.in_carousel}
+                  disabled={v.visibility !== "public"}
+                  onCheckedChange={(c) => visibilityM.mutate({ id: v.id, title: v.title, visibility: v.visibility as "public" | "members", inCarousel: c })}
+                />
+                Mostrar no carrossel da página inicial (mudo)
+              </label>
               <div className="mt-4 flex flex-wrap items-center gap-2">
-                <Select value={v.visibility} onValueChange={(vis) => visibilityM.mutate({ id: v.id, title: v.title, visibility: vis as "public" | "members" })}>
+                <Select value={v.visibility} onValueChange={(vis) => visibilityM.mutate({ id: v.id, title: v.title, visibility: vis as "public" | "members", inCarousel: v.in_carousel })}>
                   <SelectTrigger className="w-44" aria-label="Quem pode assistir"><SelectValue /></SelectTrigger>
                   <SelectContent>
                     <SelectItem value="public">Público (páginas)</SelectItem>

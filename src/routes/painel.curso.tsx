@@ -2,6 +2,7 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { CheckCircle2, Circle } from "lucide-react";
 import { z } from "zod";
+import { LockedModules } from "@/components/LockedModules";
 import { courseQuery } from "@/lib/queries";
 
 export const Route = createFileRoute("/painel/curso")({
@@ -34,6 +35,11 @@ function Course() {
           </ul>
         </section>
       ))}
+      {!modulo && data.access && (
+        <section className="grid gap-3 sm:grid-cols-2">
+          <LockedModules />
+        </section>
+      )}
       {modulo && (
         <Link to="/painel/curso" className="inline-block font-semibold text-primary underline underline-offset-4">
           Ver todos os módulos

@@ -13,6 +13,8 @@ interface Props {
   video: PlayableVideo;
   showControls?: boolean;
   onFirstPlay?: () => void;
+  /** false: o vídeo toca só dentro da página, sem botão de tela cheia. */
+  allowFullscreen?: boolean;
   className?: string;
 }
 
@@ -31,7 +33,7 @@ function fmt(t: number): string {
 }
 
 export const VideoPlayer = forwardRef<VideoPlayerHandle, Props>(function VideoPlayer(
-  { video, showControls = true, onFirstPlay, className },
+  { video, showControls = true, onFirstPlay, allowFullscreen = true, className },
   ref,
 ) {
   const wrap = useRef<HTMLDivElement>(null);
@@ -155,6 +157,7 @@ export const VideoPlayer = forwardRef<VideoPlayerHandle, Props>(function VideoPl
         ref={el}
         className="absolute inset-0 size-full object-contain"
         playsInline
+        {...(allowFullscreen ? {} : { disablePictureInPicture: true, controlsList: "nofullscreen" })}
         preload="none"
         {...(video.poster ? { poster: video.poster } : {})}
         onClick={toggle}
@@ -300,7 +303,7 @@ export const VideoPlayer = forwardRef<VideoPlayerHandle, Props>(function VideoPl
                 </div>
               )}
             </div>
-            <button
+            {allowFullscreen && <button
               type="button"
               onClick={() => {
                 if (document.fullscreenElement) void document.exitFullscreen();
@@ -311,7 +314,7 @@ export const VideoPlayer = forwardRef<VideoPlayerHandle, Props>(function VideoPl
               aria-label="Tela cheia"
             >
               <Maximize className="size-5" />
-            </button>
+            </button>}
           </div>
         </div>
       )}
