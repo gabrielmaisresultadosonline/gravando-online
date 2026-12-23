@@ -1,0 +1,46 @@
+# GRAVE & GANHE — bloco exclusivo do domínio __DOMAIN__ (não altera outros sites).
+server {
+    listen 80;
+    listen [::]:80;
+    server_name __DOMAIN__ www.__DOMAIN__;
+
+    client_max_body_size 16m;
+    server_tokens off;
+
+    add_header X-Content-Type-Options nosniff always;
+    add_header X-Frame-Options SAMEORIGIN always;
+    add_header Referrer-Policy strict-origin-when-cross-origin always;
+
+    # Arquivos internos nunca são públicos.
+    location ~ /\.(?!well-known) { deny all; }
+
+    # Entrega de vídeos (HLS) e arquivos enviados: só depois que o app autoriza.
+    location /_protected/videos/ {
+        internal;
+        alias __BASE__/storage/videos/;
+    }
+    location /_protected/uploads/ {
+        internal;
+        alias __BASE__/uploads/;
+    }
+
+    # Arquivos estáticos do site, com cache longo.
+    location /assets/ {
+        alias __BASE__/app/.output/public/assets/;
+        expires 1y;
+        add_header Cache-Control "public, immutable";
+        access_log off;
+    }
+
+    location / {
+        proxy_pass http://127.0.0.1:__PORT__;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Forwarded-Host $host;
+        proxy_request_buffering off;
+        proxy_read_timeout 120s;
+    }
+}

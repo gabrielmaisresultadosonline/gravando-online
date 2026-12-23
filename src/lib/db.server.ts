@@ -1,5 +1,5 @@
 // Acesso ao PostgreSQL. Na VPS usa DATABASE_URL (pg). Na prévia de desenvolvimento, sem
-// DATABASE_URL, usa um PostgreSQL embutido (PGlite) gravado em .pglite.local.
+// DATABASE_URL, usa um PostgreSQL embutido (PGlite) gravado fora do projeto.
 import path from "node:path";
 
 export type QueryFn = <T = Record<string, unknown>>(sql: string, params?: unknown[]) => Promise<T[]>;
@@ -51,7 +51,10 @@ async function createDriver(): Promise<Driver> {
   }
   if (import.meta.env.DEV) {
     const { PGlite } = await import("@electric-sql/pglite");
-    const db = new PGlite(path.join(process.cwd(), ".pglite.local"));
+    const { devDataDir } = await import("./storage.server");
+    const fs = await import("node:fs/promises");
+    await fs.mkdir(devDataDir(), { recursive: true });
+    const db = new PGlite(path.join(devDataDir(), "pglite"));
     await db.waitReady;
     return {
       kind: "pglite",

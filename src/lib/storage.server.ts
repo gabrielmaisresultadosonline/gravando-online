@@ -1,10 +1,16 @@
-import { createReadStream } from "node:fs";
+import { createReadStream, existsSync } from "node:fs";
 import fs from "node:fs/promises";
+import os from "node:os";
 import path from "node:path";
 import { Readable } from "node:stream";
 
+/** Pasta de dados da prévia de edição, fora do código do projeto. Na VPS não é usada. */
+export function devDataDir(): string {
+  return path.join(existsSync("/persist") ? "/persist" : os.tmpdir(), "grave-ganhe-dev");
+}
+
 export function storageRoot(): string {
-  return process.env["STORAGE_DIR"] ?? path.join(process.cwd(), ".storage.local");
+  return process.env["STORAGE_DIR"] ?? path.join(devDataDir(), "storage");
 }
 export function uploadsRoot(): string {
   return process.env["UPLOADS_DIR"] ?? path.join(storageRoot(), "uploads");

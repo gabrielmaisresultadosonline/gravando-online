@@ -27,10 +27,17 @@ import { Route as TermosDeUsoRouteImport } from './routes/termos-de-uso'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminAlunosRouteImport } from './routes/admin.alunos'
 import { Route as AdminCadastrosRouteImport } from './routes/admin.cadastros'
+import { Route as AdminConfiguracoesRouteImport } from './routes/admin.configuracoes'
+import { Route as AdminConteudosRouteImport } from './routes/admin.conteudos'
+import { Route as AdminIntegracoesRouteImport } from './routes/admin.integracoes'
+import { Route as AdminLogsRouteImport } from './routes/admin.logs'
 import { Route as AdminOfertasRouteImport } from './routes/admin.ofertas'
 import { Route as AdminPagamentosRouteImport } from './routes/admin.pagamentos'
 import { Route as AdminPaginasRouteImport } from './routes/admin.paginas'
 import { Route as AdminPedidosRouteImport } from './routes/admin.pedidos'
+import { Route as AdminPlataformasRouteImport } from './routes/admin.plataformas'
+import { Route as AdminRelatoriosRouteImport } from './routes/admin.relatorios'
+import { Route as AdminSegurancaRouteImport } from './routes/admin.seguranca'
 import { Route as AdminVideosRouteImport } from './routes/admin.videos'
 import { Route as MediaSplatRouteImport } from './routes/media/$'
 import { Route as PainelIndexRouteImport } from './routes/painel.index'
@@ -135,6 +142,26 @@ const AdminCadastrosRoute = AdminCadastrosRouteImport.update({
   path: '/cadastros',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminConfiguracoesRoute = AdminConfiguracoesRouteImport.update({
+  id: '/configuracoes',
+  path: '/configuracoes',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminConteudosRoute = AdminConteudosRouteImport.update({
+  id: '/conteudos',
+  path: '/conteudos',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminIntegracoesRoute = AdminIntegracoesRouteImport.update({
+  id: '/integracoes',
+  path: '/integracoes',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminLogsRoute = AdminLogsRouteImport.update({
+  id: '/logs',
+  path: '/logs',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminOfertasRoute = AdminOfertasRouteImport.update({
   id: '/ofertas',
   path: '/ofertas',
@@ -153,6 +180,21 @@ const AdminPaginasRoute = AdminPaginasRouteImport.update({
 const AdminPedidosRoute = AdminPedidosRouteImport.update({
   id: '/pedidos',
   path: '/pedidos',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminPlataformasRoute = AdminPlataformasRouteImport.update({
+  id: '/plataformas',
+  path: '/plataformas',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminRelatoriosRoute = AdminRelatoriosRouteImport.update({
+  id: '/relatorios',
+  path: '/relatorios',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminSegurancaRoute = AdminSegurancaRouteImport.update({
+  id: '/seguranca',
+  path: '/seguranca',
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminVideosRoute = AdminVideosRouteImport.update({
@@ -240,10 +282,17 @@ export interface FileRoutesByFullPath {
   '/termos-de-uso': typeof TermosDeUsoRoute
   '/admin/alunos': typeof AdminAlunosRoute
   '/admin/cadastros': typeof AdminCadastrosRoute
+  '/admin/configuracoes': typeof AdminConfiguracoesRoute
+  '/admin/conteudos': typeof AdminConteudosRoute
+  '/admin/integracoes': typeof AdminIntegracoesRoute
+  '/admin/logs': typeof AdminLogsRoute
   '/admin/ofertas': typeof AdminOfertasRoute
   '/admin/pagamentos': typeof AdminPagamentosRoute
   '/admin/paginas': typeof AdminPaginasRoute
   '/admin/pedidos': typeof AdminPedidosRoute
+  '/admin/plataformas': typeof AdminPlataformasRoute
+  '/admin/relatorios': typeof AdminRelatoriosRoute
+  '/admin/seguranca': typeof AdminSegurancaRoute
   '/admin/videos': typeof AdminVideosRoute
   '/media/$': typeof MediaSplatRoute
   '/painel/conta': typeof PainelContaRoute
@@ -275,10 +324,17 @@ export interface FileRoutesByTo {
   '/termos-de-uso': typeof TermosDeUsoRoute
   '/admin/alunos': typeof AdminAlunosRoute
   '/admin/cadastros': typeof AdminCadastrosRoute
+  '/admin/configuracoes': typeof AdminConfiguracoesRoute
+  '/admin/conteudos': typeof AdminConteudosRoute
+  '/admin/integracoes': typeof AdminIntegracoesRoute
+  '/admin/logs': typeof AdminLogsRoute
   '/admin/ofertas': typeof AdminOfertasRoute
   '/admin/pagamentos': typeof AdminPagamentosRoute
   '/admin/paginas': typeof AdminPaginasRoute
   '/admin/pedidos': typeof AdminPedidosRoute
+  '/admin/plataformas': typeof AdminPlataformasRoute
+  '/admin/relatorios': typeof AdminRelatoriosRoute
+  '/admin/seguranca': typeof AdminSegurancaRoute
   '/admin/videos': typeof AdminVideosRoute
   '/media/$': typeof MediaSplatRoute
   '/painel/conta': typeof PainelContaRoute
@@ -313,10 +369,17 @@ export interface FileRoutesById {
   '/termos-de-uso': typeof TermosDeUsoRoute
   '/admin/alunos': typeof AdminAlunosRoute
   '/admin/cadastros': typeof AdminCadastrosRoute
+  '/admin/configuracoes': typeof AdminConfiguracoesRoute
+  '/admin/conteudos': typeof AdminConteudosRoute
+  '/admin/integracoes': typeof AdminIntegracoesRoute
+  '/admin/logs': typeof AdminLogsRoute
   '/admin/ofertas': typeof AdminOfertasRoute
   '/admin/pagamentos': typeof AdminPagamentosRoute
   '/admin/paginas': typeof AdminPaginasRoute
   '/admin/pedidos': typeof AdminPedidosRoute
+  '/admin/plataformas': typeof AdminPlataformasRoute
+  '/admin/relatorios': typeof AdminRelatoriosRoute
+  '/admin/seguranca': typeof AdminSegurancaRoute
   '/admin/videos': typeof AdminVideosRoute
   '/media/$': typeof MediaSplatRoute
   '/painel/conta': typeof PainelContaRoute
@@ -352,10 +415,17 @@ export interface FileRouteTypes {
     | '/termos-de-uso'
     | '/admin/alunos'
     | '/admin/cadastros'
+    | '/admin/configuracoes'
+    | '/admin/conteudos'
+    | '/admin/integracoes'
+    | '/admin/logs'
     | '/admin/ofertas'
     | '/admin/pagamentos'
     | '/admin/paginas'
     | '/admin/pedidos'
+    | '/admin/plataformas'
+    | '/admin/relatorios'
+    | '/admin/seguranca'
     | '/admin/videos'
     | '/media/$'
     | '/painel/conta'
@@ -387,10 +457,17 @@ export interface FileRouteTypes {
     | '/termos-de-uso'
     | '/admin/alunos'
     | '/admin/cadastros'
+    | '/admin/configuracoes'
+    | '/admin/conteudos'
+    | '/admin/integracoes'
+    | '/admin/logs'
     | '/admin/ofertas'
     | '/admin/pagamentos'
     | '/admin/paginas'
     | '/admin/pedidos'
+    | '/admin/plataformas'
+    | '/admin/relatorios'
+    | '/admin/seguranca'
     | '/admin/videos'
     | '/media/$'
     | '/painel/conta'
@@ -424,10 +501,17 @@ export interface FileRouteTypes {
     | '/termos-de-uso'
     | '/admin/alunos'
     | '/admin/cadastros'
+    | '/admin/configuracoes'
+    | '/admin/conteudos'
+    | '/admin/integracoes'
+    | '/admin/logs'
     | '/admin/ofertas'
     | '/admin/pagamentos'
     | '/admin/paginas'
     | '/admin/pedidos'
+    | '/admin/plataformas'
+    | '/admin/relatorios'
+    | '/admin/seguranca'
     | '/admin/videos'
     | '/media/$'
     | '/painel/conta'
@@ -596,6 +680,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminCadastrosRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/configuracoes': {
+      id: '/admin/configuracoes'
+      path: '/configuracoes'
+      fullPath: '/admin/configuracoes'
+      preLoaderRoute: typeof AdminConfiguracoesRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/conteudos': {
+      id: '/admin/conteudos'
+      path: '/conteudos'
+      fullPath: '/admin/conteudos'
+      preLoaderRoute: typeof AdminConteudosRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/integracoes': {
+      id: '/admin/integracoes'
+      path: '/integracoes'
+      fullPath: '/admin/integracoes'
+      preLoaderRoute: typeof AdminIntegracoesRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/logs': {
+      id: '/admin/logs'
+      path: '/logs'
+      fullPath: '/admin/logs'
+      preLoaderRoute: typeof AdminLogsRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/ofertas': {
       id: '/admin/ofertas'
       path: '/ofertas'
@@ -622,6 +734,27 @@ declare module '@tanstack/react-router' {
       path: '/pedidos'
       fullPath: '/admin/pedidos'
       preLoaderRoute: typeof AdminPedidosRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/plataformas': {
+      id: '/admin/plataformas'
+      path: '/plataformas'
+      fullPath: '/admin/plataformas'
+      preLoaderRoute: typeof AdminPlataformasRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/relatorios': {
+      id: '/admin/relatorios'
+      path: '/relatorios'
+      fullPath: '/admin/relatorios'
+      preLoaderRoute: typeof AdminRelatoriosRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/seguranca': {
+      id: '/admin/seguranca'
+      path: '/seguranca'
+      fullPath: '/admin/seguranca'
+      preLoaderRoute: typeof AdminSegurancaRouteImport
       parentRoute: typeof AdminRoute
     }
     '/admin/videos': {
@@ -721,10 +854,17 @@ declare module '@tanstack/react-router' {
 interface AdminRouteChildren {
   AdminAlunosRoute: typeof AdminAlunosRoute
   AdminCadastrosRoute: typeof AdminCadastrosRoute
+  AdminConfiguracoesRoute: typeof AdminConfiguracoesRoute
+  AdminConteudosRoute: typeof AdminConteudosRoute
+  AdminIntegracoesRoute: typeof AdminIntegracoesRoute
+  AdminLogsRoute: typeof AdminLogsRoute
   AdminOfertasRoute: typeof AdminOfertasRoute
   AdminPagamentosRoute: typeof AdminPagamentosRoute
   AdminPaginasRoute: typeof AdminPaginasRoute
   AdminPedidosRoute: typeof AdminPedidosRoute
+  AdminPlataformasRoute: typeof AdminPlataformasRoute
+  AdminRelatoriosRoute: typeof AdminRelatoriosRoute
+  AdminSegurancaRoute: typeof AdminSegurancaRoute
   AdminVideosRoute: typeof AdminVideosRoute
   AdminIndexRoute: typeof AdminIndexRoute
 }
@@ -732,10 +872,17 @@ interface AdminRouteChildren {
 const AdminRouteChildren: AdminRouteChildren = {
   AdminAlunosRoute: AdminAlunosRoute,
   AdminCadastrosRoute: AdminCadastrosRoute,
+  AdminConfiguracoesRoute: AdminConfiguracoesRoute,
+  AdminConteudosRoute: AdminConteudosRoute,
+  AdminIntegracoesRoute: AdminIntegracoesRoute,
+  AdminLogsRoute: AdminLogsRoute,
   AdminOfertasRoute: AdminOfertasRoute,
   AdminPagamentosRoute: AdminPagamentosRoute,
   AdminPaginasRoute: AdminPaginasRoute,
   AdminPedidosRoute: AdminPedidosRoute,
+  AdminPlataformasRoute: AdminPlataformasRoute,
+  AdminRelatoriosRoute: AdminRelatoriosRoute,
+  AdminSegurancaRoute: AdminSegurancaRoute,
   AdminVideosRoute: AdminVideosRoute,
   AdminIndexRoute: AdminIndexRoute,
 }
