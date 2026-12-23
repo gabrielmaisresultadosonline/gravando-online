@@ -10,33 +10,462 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as OfertaRouteImport } from './routes/$oferta'
+import { Route as AcessoRouteImport } from './routes/acesso'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as CadastroRouteImport } from './routes/cadastro'
+import { Route as CheckoutRouteImport } from './routes/checkout'
+import { Route as ContatoRouteImport } from './routes/contato'
+import { Route as PagamentoAprovadoRouteImport } from './routes/pagamento-aprovado'
+import { Route as PagamentoErroRouteImport } from './routes/pagamento-erro'
+import { Route as PagamentoPendenteRouteImport } from './routes/pagamento-pendente'
+import { Route as PainelRouteImport } from './routes/painel'
+import { Route as PoliticaDePrivacidadeRouteImport } from './routes/politica-de-privacidade'
+import { Route as RecuperarSenhaRouteImport } from './routes/recuperar-senha'
+import { Route as RedefinirSenhaRouteImport } from './routes/redefinir-senha'
+import { Route as TermosDeUsoRouteImport } from './routes/termos-de-uso'
+import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as AdminAlunosRouteImport } from './routes/admin.alunos'
+import { Route as AdminCadastrosRouteImport } from './routes/admin.cadastros'
+import { Route as AdminOfertasRouteImport } from './routes/admin.ofertas'
+import { Route as AdminPagamentosRouteImport } from './routes/admin.pagamentos'
+import { Route as AdminPaginasRouteImport } from './routes/admin.paginas'
+import { Route as AdminPedidosRouteImport } from './routes/admin.pedidos'
+import { Route as AdminVideosRouteImport } from './routes/admin.videos'
+import { Route as MediaSplatRouteImport } from './routes/media/$'
+import { Route as PainelIndexRouteImport } from './routes/painel.index'
+import { Route as PainelContaRouteImport } from './routes/painel.conta'
+import { Route as PainelCursoRouteImport } from './routes/painel.curso'
+import { Route as PainelDuvidasRouteImport } from './routes/painel.duvidas'
+import { Route as PainelPlataformasRouteImport } from './routes/painel.plataformas'
+import { Route as UploadsSplatRouteImport } from './routes/uploads/$'
+import { Route as ApiAdminUploadRouteImport } from './routes/api/admin/upload'
+import { Route as ApiAdminVideoChunkRouteImport } from './routes/api/admin/video-chunk'
+import { Route as ApiPublicHealthRouteImport } from './routes/api/public/health'
+import { Route as PainelAulaIdRouteImport } from './routes/painel.aula.$id'
+import { Route as ApiPublicWebhooksInfinitepayRouteImport } from './routes/api/public/webhooks/infinitepay'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const OfertaRoute = OfertaRouteImport.update({
+  id: '/$oferta',
+  path: '/$oferta',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AcessoRoute = AcessoRouteImport.update({
+  id: '/acesso',
+  path: '/acesso',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CadastroRoute = CadastroRouteImport.update({
+  id: '/cadastro',
+  path: '/cadastro',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CheckoutRoute = CheckoutRouteImport.update({
+  id: '/checkout',
+  path: '/checkout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContatoRoute = ContatoRouteImport.update({
+  id: '/contato',
+  path: '/contato',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PagamentoAprovadoRoute = PagamentoAprovadoRouteImport.update({
+  id: '/pagamento-aprovado',
+  path: '/pagamento-aprovado',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PagamentoErroRoute = PagamentoErroRouteImport.update({
+  id: '/pagamento-erro',
+  path: '/pagamento-erro',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PagamentoPendenteRoute = PagamentoPendenteRouteImport.update({
+  id: '/pagamento-pendente',
+  path: '/pagamento-pendente',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PainelRoute = PainelRouteImport.update({
+  id: '/painel',
+  path: '/painel',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PoliticaDePrivacidadeRoute = PoliticaDePrivacidadeRouteImport.update({
+  id: '/politica-de-privacidade',
+  path: '/politica-de-privacidade',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RecuperarSenhaRoute = RecuperarSenhaRouteImport.update({
+  id: '/recuperar-senha',
+  path: '/recuperar-senha',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RedefinirSenhaRoute = RedefinirSenhaRouteImport.update({
+  id: '/redefinir-senha',
+  path: '/redefinir-senha',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermosDeUsoRoute = TermosDeUsoRouteImport.update({
+  id: '/termos-de-uso',
+  path: '/termos-de-uso',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminAlunosRoute = AdminAlunosRouteImport.update({
+  id: '/alunos',
+  path: '/alunos',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminCadastrosRoute = AdminCadastrosRouteImport.update({
+  id: '/cadastros',
+  path: '/cadastros',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminOfertasRoute = AdminOfertasRouteImport.update({
+  id: '/ofertas',
+  path: '/ofertas',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminPagamentosRoute = AdminPagamentosRouteImport.update({
+  id: '/pagamentos',
+  path: '/pagamentos',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminPaginasRoute = AdminPaginasRouteImport.update({
+  id: '/paginas',
+  path: '/paginas',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminPedidosRoute = AdminPedidosRouteImport.update({
+  id: '/pedidos',
+  path: '/pedidos',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminVideosRoute = AdminVideosRouteImport.update({
+  id: '/videos',
+  path: '/videos',
+  getParentRoute: () => AdminRoute,
+} as any)
+const MediaSplatRoute = MediaSplatRouteImport.update({
+  id: '/media/$',
+  path: '/media/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PainelIndexRoute = PainelIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => PainelRoute,
+} as any)
+const PainelContaRoute = PainelContaRouteImport.update({
+  id: '/conta',
+  path: '/conta',
+  getParentRoute: () => PainelRoute,
+} as any)
+const PainelCursoRoute = PainelCursoRouteImport.update({
+  id: '/curso',
+  path: '/curso',
+  getParentRoute: () => PainelRoute,
+} as any)
+const PainelDuvidasRoute = PainelDuvidasRouteImport.update({
+  id: '/duvidas',
+  path: '/duvidas',
+  getParentRoute: () => PainelRoute,
+} as any)
+const PainelPlataformasRoute = PainelPlataformasRouteImport.update({
+  id: '/plataformas',
+  path: '/plataformas',
+  getParentRoute: () => PainelRoute,
+} as any)
+const UploadsSplatRoute = UploadsSplatRouteImport.update({
+  id: '/uploads/$',
+  path: '/uploads/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAdminUploadRoute = ApiAdminUploadRouteImport.update({
+  id: '/api/admin/upload',
+  path: '/api/admin/upload',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAdminVideoChunkRoute = ApiAdminVideoChunkRouteImport.update({
+  id: '/api/admin/video-chunk',
+  path: '/api/admin/video-chunk',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicHealthRoute = ApiPublicHealthRouteImport.update({
+  id: '/api/public/health',
+  path: '/api/public/health',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PainelAulaIdRoute = PainelAulaIdRouteImport.update({
+  id: '/aula/$id',
+  path: '/aula/$id',
+  getParentRoute: () => PainelRoute,
+} as any)
+const ApiPublicWebhooksInfinitepayRoute =
+  ApiPublicWebhooksInfinitepayRouteImport.update({
+    id: '/api/public/webhooks/infinitepay',
+    path: '/api/public/webhooks/infinitepay',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/$oferta': typeof OfertaRoute
+  '/acesso': typeof AcessoRoute
+  '/admin': typeof AdminRouteWithChildren
+  '/cadastro': typeof CadastroRoute
+  '/checkout': typeof CheckoutRoute
+  '/contato': typeof ContatoRoute
+  '/pagamento-aprovado': typeof PagamentoAprovadoRoute
+  '/pagamento-erro': typeof PagamentoErroRoute
+  '/pagamento-pendente': typeof PagamentoPendenteRoute
+  '/painel': typeof PainelRouteWithChildren
+  '/politica-de-privacidade': typeof PoliticaDePrivacidadeRoute
+  '/recuperar-senha': typeof RecuperarSenhaRoute
+  '/redefinir-senha': typeof RedefinirSenhaRoute
+  '/termos-de-uso': typeof TermosDeUsoRoute
+  '/admin/alunos': typeof AdminAlunosRoute
+  '/admin/cadastros': typeof AdminCadastrosRoute
+  '/admin/ofertas': typeof AdminOfertasRoute
+  '/admin/pagamentos': typeof AdminPagamentosRoute
+  '/admin/paginas': typeof AdminPaginasRoute
+  '/admin/pedidos': typeof AdminPedidosRoute
+  '/admin/videos': typeof AdminVideosRoute
+  '/media/$': typeof MediaSplatRoute
+  '/painel/conta': typeof PainelContaRoute
+  '/painel/curso': typeof PainelCursoRoute
+  '/painel/duvidas': typeof PainelDuvidasRoute
+  '/painel/plataformas': typeof PainelPlataformasRoute
+  '/uploads/$': typeof UploadsSplatRoute
+  '/admin/': typeof AdminIndexRoute
+  '/painel/': typeof PainelIndexRoute
+  '/api/admin/upload': typeof ApiAdminUploadRoute
+  '/api/admin/video-chunk': typeof ApiAdminVideoChunkRoute
+  '/api/public/health': typeof ApiPublicHealthRoute
+  '/painel/aula/$id': typeof PainelAulaIdRoute
+  '/api/public/webhooks/infinitepay': typeof ApiPublicWebhooksInfinitepayRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/$oferta': typeof OfertaRoute
+  '/acesso': typeof AcessoRoute
+  '/cadastro': typeof CadastroRoute
+  '/checkout': typeof CheckoutRoute
+  '/contato': typeof ContatoRoute
+  '/pagamento-aprovado': typeof PagamentoAprovadoRoute
+  '/pagamento-erro': typeof PagamentoErroRoute
+  '/pagamento-pendente': typeof PagamentoPendenteRoute
+  '/politica-de-privacidade': typeof PoliticaDePrivacidadeRoute
+  '/recuperar-senha': typeof RecuperarSenhaRoute
+  '/redefinir-senha': typeof RedefinirSenhaRoute
+  '/termos-de-uso': typeof TermosDeUsoRoute
+  '/admin/alunos': typeof AdminAlunosRoute
+  '/admin/cadastros': typeof AdminCadastrosRoute
+  '/admin/ofertas': typeof AdminOfertasRoute
+  '/admin/pagamentos': typeof AdminPagamentosRoute
+  '/admin/paginas': typeof AdminPaginasRoute
+  '/admin/pedidos': typeof AdminPedidosRoute
+  '/admin/videos': typeof AdminVideosRoute
+  '/media/$': typeof MediaSplatRoute
+  '/painel/conta': typeof PainelContaRoute
+  '/painel/curso': typeof PainelCursoRoute
+  '/painel/duvidas': typeof PainelDuvidasRoute
+  '/painel/plataformas': typeof PainelPlataformasRoute
+  '/uploads/$': typeof UploadsSplatRoute
+  '/admin': typeof AdminIndexRoute
+  '/painel': typeof PainelIndexRoute
+  '/api/admin/upload': typeof ApiAdminUploadRoute
+  '/api/admin/video-chunk': typeof ApiAdminVideoChunkRoute
+  '/api/public/health': typeof ApiPublicHealthRoute
+  '/painel/aula/$id': typeof PainelAulaIdRoute
+  '/api/public/webhooks/infinitepay': typeof ApiPublicWebhooksInfinitepayRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/$oferta': typeof OfertaRoute
+  '/acesso': typeof AcessoRoute
+  '/admin': typeof AdminRouteWithChildren
+  '/cadastro': typeof CadastroRoute
+  '/checkout': typeof CheckoutRoute
+  '/contato': typeof ContatoRoute
+  '/pagamento-aprovado': typeof PagamentoAprovadoRoute
+  '/pagamento-erro': typeof PagamentoErroRoute
+  '/pagamento-pendente': typeof PagamentoPendenteRoute
+  '/painel': typeof PainelRouteWithChildren
+  '/politica-de-privacidade': typeof PoliticaDePrivacidadeRoute
+  '/recuperar-senha': typeof RecuperarSenhaRoute
+  '/redefinir-senha': typeof RedefinirSenhaRoute
+  '/termos-de-uso': typeof TermosDeUsoRoute
+  '/admin/alunos': typeof AdminAlunosRoute
+  '/admin/cadastros': typeof AdminCadastrosRoute
+  '/admin/ofertas': typeof AdminOfertasRoute
+  '/admin/pagamentos': typeof AdminPagamentosRoute
+  '/admin/paginas': typeof AdminPaginasRoute
+  '/admin/pedidos': typeof AdminPedidosRoute
+  '/admin/videos': typeof AdminVideosRoute
+  '/media/$': typeof MediaSplatRoute
+  '/painel/conta': typeof PainelContaRoute
+  '/painel/curso': typeof PainelCursoRoute
+  '/painel/duvidas': typeof PainelDuvidasRoute
+  '/painel/plataformas': typeof PainelPlataformasRoute
+  '/uploads/$': typeof UploadsSplatRoute
+  '/admin/': typeof AdminIndexRoute
+  '/painel/': typeof PainelIndexRoute
+  '/api/admin/upload': typeof ApiAdminUploadRoute
+  '/api/admin/video-chunk': typeof ApiAdminVideoChunkRoute
+  '/api/public/health': typeof ApiPublicHealthRoute
+  '/painel/aula/$id': typeof PainelAulaIdRoute
+  '/api/public/webhooks/infinitepay': typeof ApiPublicWebhooksInfinitepayRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/$oferta'
+    | '/acesso'
+    | '/admin'
+    | '/cadastro'
+    | '/checkout'
+    | '/contato'
+    | '/pagamento-aprovado'
+    | '/pagamento-erro'
+    | '/pagamento-pendente'
+    | '/painel'
+    | '/politica-de-privacidade'
+    | '/recuperar-senha'
+    | '/redefinir-senha'
+    | '/termos-de-uso'
+    | '/admin/alunos'
+    | '/admin/cadastros'
+    | '/admin/ofertas'
+    | '/admin/pagamentos'
+    | '/admin/paginas'
+    | '/admin/pedidos'
+    | '/admin/videos'
+    | '/media/$'
+    | '/painel/conta'
+    | '/painel/curso'
+    | '/painel/duvidas'
+    | '/painel/plataformas'
+    | '/uploads/$'
+    | '/admin/'
+    | '/painel/'
+    | '/api/admin/upload'
+    | '/api/admin/video-chunk'
+    | '/api/public/health'
+    | '/painel/aula/$id'
+    | '/api/public/webhooks/infinitepay'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/$oferta'
+    | '/acesso'
+    | '/cadastro'
+    | '/checkout'
+    | '/contato'
+    | '/pagamento-aprovado'
+    | '/pagamento-erro'
+    | '/pagamento-pendente'
+    | '/politica-de-privacidade'
+    | '/recuperar-senha'
+    | '/redefinir-senha'
+    | '/termos-de-uso'
+    | '/admin/alunos'
+    | '/admin/cadastros'
+    | '/admin/ofertas'
+    | '/admin/pagamentos'
+    | '/admin/paginas'
+    | '/admin/pedidos'
+    | '/admin/videos'
+    | '/media/$'
+    | '/painel/conta'
+    | '/painel/curso'
+    | '/painel/duvidas'
+    | '/painel/plataformas'
+    | '/uploads/$'
+    | '/admin'
+    | '/painel'
+    | '/api/admin/upload'
+    | '/api/admin/video-chunk'
+    | '/api/public/health'
+    | '/painel/aula/$id'
+    | '/api/public/webhooks/infinitepay'
+  id:
+    | '__root__'
+    | '/'
+    | '/$oferta'
+    | '/acesso'
+    | '/admin'
+    | '/cadastro'
+    | '/checkout'
+    | '/contato'
+    | '/pagamento-aprovado'
+    | '/pagamento-erro'
+    | '/pagamento-pendente'
+    | '/painel'
+    | '/politica-de-privacidade'
+    | '/recuperar-senha'
+    | '/redefinir-senha'
+    | '/termos-de-uso'
+    | '/admin/alunos'
+    | '/admin/cadastros'
+    | '/admin/ofertas'
+    | '/admin/pagamentos'
+    | '/admin/paginas'
+    | '/admin/pedidos'
+    | '/admin/videos'
+    | '/media/$'
+    | '/painel/conta'
+    | '/painel/curso'
+    | '/painel/duvidas'
+    | '/painel/plataformas'
+    | '/uploads/$'
+    | '/admin/'
+    | '/painel/'
+    | '/api/admin/upload'
+    | '/api/admin/video-chunk'
+    | '/api/public/health'
+    | '/painel/aula/$id'
+    | '/api/public/webhooks/infinitepay'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  OfertaRoute: typeof OfertaRoute
+  AcessoRoute: typeof AcessoRoute
+  AdminRoute: typeof AdminRouteWithChildren
+  CadastroRoute: typeof CadastroRoute
+  CheckoutRoute: typeof CheckoutRoute
+  ContatoRoute: typeof ContatoRoute
+  PagamentoAprovadoRoute: typeof PagamentoAprovadoRoute
+  PagamentoErroRoute: typeof PagamentoErroRoute
+  PagamentoPendenteRoute: typeof PagamentoPendenteRoute
+  PainelRoute: typeof PainelRouteWithChildren
+  PoliticaDePrivacidadeRoute: typeof PoliticaDePrivacidadeRoute
+  RecuperarSenhaRoute: typeof RecuperarSenhaRoute
+  RedefinirSenhaRoute: typeof RedefinirSenhaRoute
+  TermosDeUsoRoute: typeof TermosDeUsoRoute
+  MediaSplatRoute: typeof MediaSplatRoute
+  UploadsSplatRoute: typeof UploadsSplatRoute
+  ApiAdminUploadRoute: typeof ApiAdminUploadRoute
+  ApiAdminVideoChunkRoute: typeof ApiAdminVideoChunkRoute
+  ApiPublicHealthRoute: typeof ApiPublicHealthRoute
+  ApiPublicWebhooksInfinitepayRoute: typeof ApiPublicWebhooksInfinitepayRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +477,314 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/$oferta': {
+      id: '/$oferta'
+      path: '/$oferta'
+      fullPath: '/$oferta'
+      preLoaderRoute: typeof OfertaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/acesso': {
+      id: '/acesso'
+      path: '/acesso'
+      fullPath: '/acesso'
+      preLoaderRoute: typeof AcessoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cadastro': {
+      id: '/cadastro'
+      path: '/cadastro'
+      fullPath: '/cadastro'
+      preLoaderRoute: typeof CadastroRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/checkout': {
+      id: '/checkout'
+      path: '/checkout'
+      fullPath: '/checkout'
+      preLoaderRoute: typeof CheckoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contato': {
+      id: '/contato'
+      path: '/contato'
+      fullPath: '/contato'
+      preLoaderRoute: typeof ContatoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pagamento-aprovado': {
+      id: '/pagamento-aprovado'
+      path: '/pagamento-aprovado'
+      fullPath: '/pagamento-aprovado'
+      preLoaderRoute: typeof PagamentoAprovadoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pagamento-erro': {
+      id: '/pagamento-erro'
+      path: '/pagamento-erro'
+      fullPath: '/pagamento-erro'
+      preLoaderRoute: typeof PagamentoErroRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pagamento-pendente': {
+      id: '/pagamento-pendente'
+      path: '/pagamento-pendente'
+      fullPath: '/pagamento-pendente'
+      preLoaderRoute: typeof PagamentoPendenteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/painel': {
+      id: '/painel'
+      path: '/painel'
+      fullPath: '/painel'
+      preLoaderRoute: typeof PainelRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/politica-de-privacidade': {
+      id: '/politica-de-privacidade'
+      path: '/politica-de-privacidade'
+      fullPath: '/politica-de-privacidade'
+      preLoaderRoute: typeof PoliticaDePrivacidadeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/recuperar-senha': {
+      id: '/recuperar-senha'
+      path: '/recuperar-senha'
+      fullPath: '/recuperar-senha'
+      preLoaderRoute: typeof RecuperarSenhaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/redefinir-senha': {
+      id: '/redefinir-senha'
+      path: '/redefinir-senha'
+      fullPath: '/redefinir-senha'
+      preLoaderRoute: typeof RedefinirSenhaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/termos-de-uso': {
+      id: '/termos-de-uso'
+      path: '/termos-de-uso'
+      fullPath: '/termos-de-uso'
+      preLoaderRoute: typeof TermosDeUsoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/': {
+      id: '/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/alunos': {
+      id: '/admin/alunos'
+      path: '/alunos'
+      fullPath: '/admin/alunos'
+      preLoaderRoute: typeof AdminAlunosRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/cadastros': {
+      id: '/admin/cadastros'
+      path: '/cadastros'
+      fullPath: '/admin/cadastros'
+      preLoaderRoute: typeof AdminCadastrosRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/ofertas': {
+      id: '/admin/ofertas'
+      path: '/ofertas'
+      fullPath: '/admin/ofertas'
+      preLoaderRoute: typeof AdminOfertasRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/pagamentos': {
+      id: '/admin/pagamentos'
+      path: '/pagamentos'
+      fullPath: '/admin/pagamentos'
+      preLoaderRoute: typeof AdminPagamentosRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/paginas': {
+      id: '/admin/paginas'
+      path: '/paginas'
+      fullPath: '/admin/paginas'
+      preLoaderRoute: typeof AdminPaginasRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/pedidos': {
+      id: '/admin/pedidos'
+      path: '/pedidos'
+      fullPath: '/admin/pedidos'
+      preLoaderRoute: typeof AdminPedidosRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/videos': {
+      id: '/admin/videos'
+      path: '/videos'
+      fullPath: '/admin/videos'
+      preLoaderRoute: typeof AdminVideosRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/media/$': {
+      id: '/media/$'
+      path: '/media/$'
+      fullPath: '/media/$'
+      preLoaderRoute: typeof MediaSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/painel/': {
+      id: '/painel/'
+      path: '/'
+      fullPath: '/painel/'
+      preLoaderRoute: typeof PainelIndexRouteImport
+      parentRoute: typeof PainelRoute
+    }
+    '/painel/conta': {
+      id: '/painel/conta'
+      path: '/conta'
+      fullPath: '/painel/conta'
+      preLoaderRoute: typeof PainelContaRouteImport
+      parentRoute: typeof PainelRoute
+    }
+    '/painel/curso': {
+      id: '/painel/curso'
+      path: '/curso'
+      fullPath: '/painel/curso'
+      preLoaderRoute: typeof PainelCursoRouteImport
+      parentRoute: typeof PainelRoute
+    }
+    '/painel/duvidas': {
+      id: '/painel/duvidas'
+      path: '/duvidas'
+      fullPath: '/painel/duvidas'
+      preLoaderRoute: typeof PainelDuvidasRouteImport
+      parentRoute: typeof PainelRoute
+    }
+    '/painel/plataformas': {
+      id: '/painel/plataformas'
+      path: '/plataformas'
+      fullPath: '/painel/plataformas'
+      preLoaderRoute: typeof PainelPlataformasRouteImport
+      parentRoute: typeof PainelRoute
+    }
+    '/uploads/$': {
+      id: '/uploads/$'
+      path: '/uploads/$'
+      fullPath: '/uploads/$'
+      preLoaderRoute: typeof UploadsSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/upload': {
+      id: '/api/admin/upload'
+      path: '/api/admin/upload'
+      fullPath: '/api/admin/upload'
+      preLoaderRoute: typeof ApiAdminUploadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/video-chunk': {
+      id: '/api/admin/video-chunk'
+      path: '/api/admin/video-chunk'
+      fullPath: '/api/admin/video-chunk'
+      preLoaderRoute: typeof ApiAdminVideoChunkRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/health': {
+      id: '/api/public/health'
+      path: '/api/public/health'
+      fullPath: '/api/public/health'
+      preLoaderRoute: typeof ApiPublicHealthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/painel/aula/$id': {
+      id: '/painel/aula/$id'
+      path: '/aula/$id'
+      fullPath: '/painel/aula/$id'
+      preLoaderRoute: typeof PainelAulaIdRouteImport
+      parentRoute: typeof PainelRoute
+    }
+    '/api/public/webhooks/infinitepay': {
+      id: '/api/public/webhooks/infinitepay'
+      path: '/api/public/webhooks/infinitepay'
+      fullPath: '/api/public/webhooks/infinitepay'
+      preLoaderRoute: typeof ApiPublicWebhooksInfinitepayRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
+interface AdminRouteChildren {
+  AdminAlunosRoute: typeof AdminAlunosRoute
+  AdminCadastrosRoute: typeof AdminCadastrosRoute
+  AdminOfertasRoute: typeof AdminOfertasRoute
+  AdminPagamentosRoute: typeof AdminPagamentosRoute
+  AdminPaginasRoute: typeof AdminPaginasRoute
+  AdminPedidosRoute: typeof AdminPedidosRoute
+  AdminVideosRoute: typeof AdminVideosRoute
+  AdminIndexRoute: typeof AdminIndexRoute
+}
+
+const AdminRouteChildren: AdminRouteChildren = {
+  AdminAlunosRoute: AdminAlunosRoute,
+  AdminCadastrosRoute: AdminCadastrosRoute,
+  AdminOfertasRoute: AdminOfertasRoute,
+  AdminPagamentosRoute: AdminPagamentosRoute,
+  AdminPaginasRoute: AdminPaginasRoute,
+  AdminPedidosRoute: AdminPedidosRoute,
+  AdminVideosRoute: AdminVideosRoute,
+  AdminIndexRoute: AdminIndexRoute,
+}
+
+const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
+
+interface PainelRouteChildren {
+  PainelContaRoute: typeof PainelContaRoute
+  PainelCursoRoute: typeof PainelCursoRoute
+  PainelDuvidasRoute: typeof PainelDuvidasRoute
+  PainelPlataformasRoute: typeof PainelPlataformasRoute
+  PainelIndexRoute: typeof PainelIndexRoute
+  PainelAulaIdRoute: typeof PainelAulaIdRoute
+}
+
+const PainelRouteChildren: PainelRouteChildren = {
+  PainelContaRoute: PainelContaRoute,
+  PainelCursoRoute: PainelCursoRoute,
+  PainelDuvidasRoute: PainelDuvidasRoute,
+  PainelPlataformasRoute: PainelPlataformasRoute,
+  PainelIndexRoute: PainelIndexRoute,
+  PainelAulaIdRoute: PainelAulaIdRoute,
+}
+
+const PainelRouteWithChildren =
+  PainelRoute._addFileChildren(PainelRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  OfertaRoute: OfertaRoute,
+  AcessoRoute: AcessoRoute,
+  AdminRoute: AdminRouteWithChildren,
+  CadastroRoute: CadastroRoute,
+  CheckoutRoute: CheckoutRoute,
+  ContatoRoute: ContatoRoute,
+  PagamentoAprovadoRoute: PagamentoAprovadoRoute,
+  PagamentoErroRoute: PagamentoErroRoute,
+  PagamentoPendenteRoute: PagamentoPendenteRoute,
+  PainelRoute: PainelRouteWithChildren,
+  PoliticaDePrivacidadeRoute: PoliticaDePrivacidadeRoute,
+  RecuperarSenhaRoute: RecuperarSenhaRoute,
+  RedefinirSenhaRoute: RedefinirSenhaRoute,
+  TermosDeUsoRoute: TermosDeUsoRoute,
+  MediaSplatRoute: MediaSplatRoute,
+  UploadsSplatRoute: UploadsSplatRoute,
+  ApiAdminUploadRoute: ApiAdminUploadRoute,
+  ApiAdminVideoChunkRoute: ApiAdminVideoChunkRoute,
+  ApiPublicHealthRoute: ApiPublicHealthRoute,
+  ApiPublicWebhooksInfinitepayRoute: ApiPublicWebhooksInfinitepayRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
